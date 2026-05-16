@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+    <title>Sonia Waraich — Selected Work</title>
+</head>
+<body>
+
+    <!-- Bates strip: thin top bar with live date / weather / time -->
+    <div class="bates-strip">
+        <span class="bates-left" id="bates-date"></span>
+        <span class="bates-center" id="bates-temp">Berkeley, CA</span>
+        <span class="bates-right" id="bates-time"></span>
+    </div>
+
+    <main class="container">
+
+        <!-- Cover sheet: looks like the cover memo on a records production -->
+        <header class="cover-sheet">
+            <div class="stamp">SELECTED WORK</div>
+
+            <h1>Sonia Waraich</h1>
+            <p class="role">Journalist · Northern California</p>
+
+
+            <div class="cover-note">
+                <p>Sonia Waraich has covered various beats at the local level, including crime and courts, environment, government, cannabis, business and more across Northern California at outlets like <em>The Times-Standard</em>, <em>Mendocino Voice</em> and <em>East Bay Echo</em>, among others.</p>
+                <p>Waraich is currently completing a graduate program in journalism at UC Berkeley.</p>
+            </div>
+        </header>
+
+        <!-- Exhibits -->
+        <section class="exhibits row gx-4">
+
+            <!-- Exhibit A: Mendocino Railway -->
+            <article class="exhibit col-12 col-md-4">
+                <div class="exhibit-tab">Exhibit A</div>
+                <div class="exhibit-img" role="img" aria-label="Skunk Train protesters">
+                    <img src="assets/env_thumbnail.png" alt="Skunk Train protesters">
+                </div>
+                <h2 class="exhibit-title">Print journalism</h2>
+                <p class="exhibit-deck">A couple of local news stories from Fort Bragg.</p>
+                <ol class="exhibit-items">
+                    <li>
+                        <a href="https://mendovoice.com/2021/11/mendocino-railway-is-taking-over-gp-millsite-and-fort-bragg-city-officials-arent-happy/">
+                            Mendocino Railway is taking over the GP millsite
+                        </a>
+                        <span class="item-meta">Mendocino Voice · Nov 2021</span>
+                    </li>
+                    <li>
+                        <a href="https://mendovoice.com/2021/12/gp-mill-site-was-second-fort-bragg-property-the-skunk-train-has-acquired-through-eminent-domain/">
+                            Mendocino Railway is taking over the GP millsite
+                        </a>
+                        <span class="item-meta">Mendocino Voice · Dec 2021</span>
+                    </li>
+                </ol>
+            </article>
+
+            <!-- Exhibit B: Web development -->
+            <article class="exhibit col-12 col-md-4">
+                <div class="exhibit-tab">Exhibit B</div>
+                <div class="exhibit-img" role="img" aria-label="A green broccoli illustration">
+                    <img src="assets/webdev_thumbnail.jpg" alt="Happy broccoli illustration">
+                </div>
+                <h2 class="exhibit-title">Web development</h2>
+                <p class="exhibit-deck">Projects built using HTML, CSS and javaScript.</p>
+
+                <ol class="exhibit-items">
+                    <li>
+                        <a href="https://sowaraich.github.io/04-recipe/">
+                            Peanut ginger broccoli recipe
+                        </a>
+                        <span class="item-meta">Recipe site · 2024</span>
+                    </li>
+                    <li class="pending">
+                        To Bee or Not To Bee
+                        <span class="item-meta">In progress</span>
+                    </li>
+                </ol>
+            </article>
+
+            <!-- Exhibit C: Video -->
+            <article class="exhibit col-12 col-md-4">
+                <div class="exhibit-tab">Exhibit C</div>
+                <div class="exhibit-img" role="img" aria-label="Video thumbnail">
+                    <img src="assets/video_thumbnail.png" alt="Video thumbnail">
+                </div>
+                <h2 class="exhibit-title">Video</h2>
+                <p class="exhibit-deck">Documentary and short-form video work.</p>
+
+                <ol class="exhibit-items">
+                    <li>
+                        <a href="https://www.youtube.com/watch?v=yiEY8up-eoU">
+                            Zoe Rosenberg v. Sonoma County
+                        </a>
+                        <span class="item-meta">Short documentary · 2024</span>
+                    </li>
+                    <li class="pending">
+                        God Save the Drag Queen
+                        <span class="item-meta">In progress</span>
+                    </li>
+                </ol>
+            </article>
+
+        </section>
+
+        <!-- Closing strip -->
+        <footer class="closing-strip">
+            <div class="closing-center">Sonia Waraich · <a href="mailto:waraich.sonia@gmail.com">waraich.sonia@gmail.com</a></div>
+            <div class="closing-right">Last updated 2026</div>
+        </footer>
+
+    </main>
+
+
+<script>
+  // Date — left
+  const dateEl = document.getElementById('bates-date');
+  const pacificDate = new Date().toLocaleDateString('en-US', {
+    month: 'long', day: 'numeric', year: 'numeric',
+    timeZone: 'America/Los_Angeles'
+  });
+  dateEl.textContent = pacificDate.toUpperCase();
+
+  // Time — right (updates every second)
+  const timeEl = document.getElementById('bates-time');
+  function tick() {
+    timeEl.textContent = new Date().toLocaleTimeString('en-US', {
+      hour: '2-digit', minute: '2-digit', second: '2-digit',
+      timeZone: 'America/Los_Angeles', timeZoneName: 'short'
+    });
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  // Temperature — center (Open-Meteo, no API key required)
+  const tempEl = document.getElementById('bates-temp');
+  fetch('https://api.open-meteo.com/v1/forecast?latitude=37.87&longitude=-122.27&current=temperature_2m&temperature_unit=fahrenheit')
+    .then(r => r.json())
+    .then(data => {
+      const temp = Math.round(data.current.temperature_2m);
+      tempEl.textContent = `Berkeley, CA · ${temp}°F`;
+    })
+    .catch(() => { tempEl.textContent = 'Berkeley, CA'; });
+</script>
+
+</body>
+</html>
